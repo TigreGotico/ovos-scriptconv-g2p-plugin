@@ -1,6 +1,6 @@
 """OPM Grapheme2Phoneme plugin backed by scriptconv's phonemizer registry.
 
-scriptconv (https://github.com/TigreGotico/scriptconv) ships 45 phonemizer
+scriptconv (https://github.com/TigreGotico/scriptconv) ships many phonemizer
 backends behind a single registry and normalizes every one of them to IPA
 output on request (``Alphabet.IPA``) - including backends that natively emit
 ARPABET/X-SAMPA/etc, since notation conversion is exactly what scriptconv is
@@ -100,7 +100,7 @@ class ScriptconvG2PPlugin(Grapheme2PhonemePlugin):
     def available_languages(self) -> Set[str]:
         """Languages supported by the configured phonemizer.
 
-        scriptconv's 45 backends expose language coverage inconsistently
+        scriptconv's backends expose language coverage inconsistently
         (some declare a ``*_LANGS`` list, some a ``supported_langs()``
         classmethod, some validate lazily per-call with no static list at
         all) so this is best-effort:
