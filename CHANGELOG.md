@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.2a2](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/tree/0.0.2a2) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/compare/0.0.2a1...0.0.2a2)
+
+**Merged pull requests:**
+
+- docs: move README details into docs/ [\#5](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/pull/5) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a1](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/tree/0.0.2a1) (2026-09-26)
 
 [Full Changelog](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/compare/0.0.1...0.0.2a1)
