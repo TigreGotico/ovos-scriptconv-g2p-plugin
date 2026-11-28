@@ -18,7 +18,7 @@ pip install ovos-scriptconv-g2p-plugin
 `scriptconv` and `ovos-plugin-manager` are the only hard dependencies.
 
 Each phonemizer backend is optional. scriptconv imports a backend only when
-it runs, and this plugin does **not** install any of the 45 backend packages.
+it runs, and this plugin does **not** install any of the backend packages.
 If you configure a backend and its package is not installed, you get an
 `ImportError` that names the pip extra to install. Examples:
 

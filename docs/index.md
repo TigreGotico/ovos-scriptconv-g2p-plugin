@@ -12,7 +12,7 @@ ovos-scriptconv-g2p-plugin is an OVOS Plugin Manager (OPM)
 
 The plugin does not phonemize text itself. It is a thin adapter over the
 phonemizer registry of [scriptconv](https://github.com/TigreGotico/scriptconv).
-scriptconv puts 45 phonemizer backends behind one API. On request, it converts
+scriptconv puts every phonemizer backend in its registry behind one API. On request, it converts
 the output of each backend to IPA. This includes backends that natively emit
 ARPABET, X-SAMPA or a different notation, because notation conversion is the
 main purpose of scriptconv.

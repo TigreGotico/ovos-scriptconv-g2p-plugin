@@ -2,7 +2,7 @@
 
 An OVOS Plugin Manager (OPM) [Grapheme2Phoneme](https://github.com/OpenVoiceOS/ovos-plugin-manager)
 plugin. It is a thin adapter over the phonemizer registry of
-[scriptconv](https://github.com/TigreGotico/scriptconv): 45 backends behind
+[scriptconv](https://github.com/TigreGotico/scriptconv): every phonemizer backend in its registry behind
 one API, with the output of each backend converted to IPA. The configuration
 selects the backend.
 

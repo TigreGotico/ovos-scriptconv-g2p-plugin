@@ -22,8 +22,8 @@ see: index.md, install.md
 | Key | Required | Meaning |
 | --- | --- | --- |
 | `phonemizer` | no | The registry name of the scriptconv phonemizer, for example `"espeak"`, `"orthography2ipa"` or `"tugaphone"`. If you do not set it, scriptconv selects the default backend for each language. |
-| `lang` | no | The default language when the caller does not give one. |
-| any other key | no | The plugin gives it as a keyword argument to the constructor of the scriptconv phonemizer (`model`, `normalizer`, and others). |
+| `lang` | no | The default language when the caller does not give one. If you do not set it, the plugin uses `en-us`. |
+| any other key except `module` | no | The plugin gives it as a keyword argument to the constructor of the scriptconv phonemizer (`model`, `normalizer`, and others). |
 
 ## Usage
 
