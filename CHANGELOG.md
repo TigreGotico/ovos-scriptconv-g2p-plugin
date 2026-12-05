@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.2a3](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/tree/0.0.2a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/compare/0.0.2a2...0.0.2a3)
+
+**Merged pull requests:**
+
+- ci: run the test suite in CI; require Python 3.11 or later [\#3](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/pull/3) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a2](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/tree/0.0.2a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/compare/0.0.2a1...0.0.2a2)
