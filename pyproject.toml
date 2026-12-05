@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest", "orthography2ipa", "espyak"]
+test = ["pytest>=9.2.0", "orthography2ipa>=7.123.9", "espyak>=0.0.5a2", "scriptconv[espeak]>=0.0.4a208"]
 
 [project.urls]
 Homepage = "https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin"
