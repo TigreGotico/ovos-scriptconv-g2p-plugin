@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.2a4](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/tree/0.0.2a4) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/compare/0.0.2a3...0.0.2a4)
+
+**Merged pull requests:**
+
+- ci: start fewer workflow runs for a pull request [\#8](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a3](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/tree/0.0.2a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/compare/0.0.2a2...0.0.2a3)
