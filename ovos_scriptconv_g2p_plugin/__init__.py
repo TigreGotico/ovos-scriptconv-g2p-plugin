@@ -32,7 +32,18 @@ from ovos_scriptconv_g2p_plugin.version import __version__
 # reserved config keys consumed by this plugin; everything else in the
 # config dict is forwarded to scriptconv as phonemizer constructor kwargs
 # (e.g. "model"/"engine"/"register" selectors, "normalizer", ...)
-_RESERVED_KEYS = {"phonemizer", "lang", "module"}
+# OPM copies the plain keys of the "g2p" section, "fallback_module" among them
+_RESERVED_KEYS = {"phonemizer", "lang", "module", "fallback_module"}
+
+
+class _AvailableLanguages:
+    """The languages of the configured phonemizer on a plugin object, and the
+    default languages of scriptconv on the class."""
+
+    def __get__(self, plugin, owner) -> Set[str]:
+        if plugin is None or plugin.phonemizer is None:
+            return set(LANG_DEFAULTS)
+        return owner._langs_for(plugin.phonemizer)
 
 
 class ScriptconvG2PPlugin(Grapheme2PhonemePlugin):
@@ -96,32 +107,12 @@ class ScriptconvG2PPlugin(Grapheme2PhonemePlugin):
             raise OutOfVocabulary(f"empty phonemization for: {word!r}")
         return list(ipa_str)
 
-    @property
-    def available_languages(self) -> Set[str]:
-        """Languages supported by the configured phonemizer.
-
-        scriptconv's backends expose language coverage inconsistently
-        (some declare a ``*_LANGS`` list, some a ``supported_langs()``
-        classmethod, some validate lazily per-call with no static list at
-        all) so this is best-effort:
-
-        - a specific ``phonemizer`` configured: read whatever static
-          metadata that backend's class exposes (``ESPEAK_LANGS``,
-          ``supported_langs()``); if the backend exposes none, fall back to
-          the language(s) it is the declared default for in
-          ``LANG_DEFAULTS``.
-        - no ``phonemizer`` configured: scriptconv's own fallback chain
-          (explicit defaults -> orthography2ipa -> espeak) can in practice
-          cover essentially any language, so this returns the union of
-          every language with an explicit ``LANG_DEFAULTS`` entry as a
-          floor, not an exhaustive list.
-        """
-        if self.phonemizer is None:
-            return set(LANG_DEFAULTS.keys())
-        return self._langs_for(self.phonemizer)
+    available_languages = _AvailableLanguages()
 
     @staticmethod
     def _langs_for(phonemizer: Phonemizer) -> Set[str]:
+        """Best effort: the static language list of the backend class, or else
+        the languages that have the backend in ``LANG_DEFAULTS``."""
         try:
             cls = get_phonemizer_class(phonemizer)
         except ImportError:
