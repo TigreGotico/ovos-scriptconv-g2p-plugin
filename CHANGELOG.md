@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.3a1](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/tree/0.0.3a1) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/compare/0.0.2a4...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix: allow ovos-plugin-manager 3 [\#11](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a fallback\_module in the g2p section does not reach the phonemizer [\#10](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/pull/10) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a4](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/tree/0.0.2a4) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin/compare/0.0.2a3...0.0.2a4)
