@@ -20,6 +20,16 @@ class TestScriptconvG2PPlugin(unittest.TestCase):
         self.assertIsInstance(g2p, ScriptconvG2PPlugin)
         self.assertEqual(g2p.phonemizer.value, "espeak")
 
+    def test_fallback_module_of_the_section_is_not_a_backend_argument(self):
+        """OVOSG2PFactory copies the plain keys of the g2p section into the plugin config"""
+        from ovos_plugin_manager.g2p import OVOSG2PFactory
+        config = {"g2p": {"module": "ovos-scriptconv-g2p-plugin",
+                          "fallback_module": "another-g2p-plugin",
+                          "ovos-scriptconv-g2p-plugin": {"phonemizer": "espeak"}}}
+        g2p = OVOSG2PFactory.create(config)
+        expected = ScriptconvG2PPlugin({"phonemizer": "espeak"}).get_ipa("hello", "en-us")
+        self.assertEqual(g2p.get_ipa("hello", "en-us"), expected)
+
     def test_espeak_configured_phonemizer_is_honored(self):
         """when a phonemizer is configured, it (not the scriptconv default) is used"""
         plug = ScriptconvG2PPlugin({"phonemizer": "espeak"})
@@ -78,6 +88,11 @@ class TestScriptconvG2PPlugin(unittest.TestCase):
         plug = ScriptconvG2PPlugin({})
         langs = plug.available_languages
         self.assertEqual(langs, set(LANG_DEFAULTS.keys()))
+
+    def test_available_languages_on_the_class(self):
+        """the G2P template declares it as a class property"""
+        from scriptconv.phonemizers import LANG_DEFAULTS
+        self.assertEqual(ScriptconvG2PPlugin.available_languages, set(LANG_DEFAULTS))
 
 
 if __name__ == "__main__":
